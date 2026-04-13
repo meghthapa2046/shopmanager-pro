@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: Satoshi, sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.375rem;
+
+    --background: 0.98 0.01 70;
+    --foreground: 0.18 0.02 220;
+    --card: 1.0 0.01 70;
+    --card-foreground: 0.18 0.02 220;
+    --popover: 1.0 0.01 70;
+    --popover-foreground: 0.18 0.02 220;
+
+    --primary: 0.55 0.15 195;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.92 0.04 70;
+    --secondary-foreground: 0.28 0.02 220;
+    --muted: 0.92 0.02 220;
+    --muted-foreground: 0.48 0.01 220;
+
+    --accent: 0.63 0.18 145;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.02 220;
+    --input: 0.94 0.02 220;
+    --ring: 0.55 0.15 195;
+
+    --chart-1: 0.55 0.15 195;
+    --chart-2: 0.58 0.18 290;
+    --chart-3: 0.72 0.16 140;
+    --chart-4: 0.68 0.19 30;
+    --chart-5: 0.62 0.17 340;
+
+    --sidebar: 0.96 0.01 70;
+    --sidebar-foreground: 0.22 0.02 220;
+    --sidebar-primary: 0.55 0.15 195;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.92 0.02 220;
+    --sidebar-accent-foreground: 0.35 0.02 220;
+    --sidebar-border: 0.88 0.02 220;
+    --sidebar-ring: 0.55 0.15 195;
+  }
+
+  .dark {
+    --background: 0.14 0.01 220;
+    --foreground: 0.92 0.01 220;
+    --card: 0.18 0.01 220;
+    --card-foreground: 0.92 0.01 220;
+    --popover: 0.22 0.01 220;
+    --popover-foreground: 0.92 0.01 220;
+
+    --primary: 0.7 0.16 195;
+    --primary-foreground: 0.14 0.01 220;
+
+    --secondary: 0.24 0.02 70;
+    --secondary-foreground: 0.85 0.01 220;
+    --muted: 0.24 0.01 220;
+    --muted-foreground: 0.58 0.01 220;
+
+    --accent: 0.7 0.15 145;
+    --accent-foreground: 0.14 0.01 220;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.14 0.01 220;
+
+    --border: 0.28 0.01 220;
+    --input: 0.26 0.01 220;
+    --ring: 0.7 0.16 195;
+
+    --chart-1: 0.65 0.17 195;
+    --chart-2: 0.68 0.2 290;
+    --chart-3: 0.78 0.17 140;
+    --chart-4: 0.72 0.21 30;
+    --chart-5: 0.7 0.19 340;
+
+    --sidebar: 0.16 0.01 220;
+    --sidebar-foreground: 0.92 0.01 220;
+    --sidebar-primary: 0.7 0.16 195;
+    --sidebar-primary-foreground: 0.14 0.01 220;
+    --sidebar-accent: 0.26 0.01 220;
+    --sidebar-accent-foreground: 0.8 0.01 220;
+    --sidebar-border: 0.26 0.01 220;
+    --sidebar-ring: 0.7 0.16 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.06);
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.35s ease-out both;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in {
+      animation: none;
+    }
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .data-table-cell {
+    @apply px-4 py-3 text-left border-b border-border;
+  }
+
+  .data-table-header {
+    @apply font-semibold text-muted-foreground uppercase tracking-tight text-xs;
+  }
+
+  .metric-card {
+    @apply bg-card border border-border rounded-md p-4 transition-smooth hover:border-primary/30;
+  }
+
+  .invoice-print {
+    @apply bg-white text-black;
+  }
+
+  /* 80mm thermal receipt / PO print layout */
+  .receipt-print {
+    max-width: 80mm;
+    margin: 0 auto;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+  }
+
+  @media print {
+    .receipt-print {
+      max-width: 80mm;
+      font-size: 11px;
+      color: #000 !important;
+      background: #fff !important;
+    }
+
+    @page {
+      size: 80mm auto;
+      margin: 4mm;
+    }
+  }
+
+  .theme-toggle {
+    @apply relative inline-flex items-center px-3 py-2 rounded-md border border-border bg-muted/30 hover:bg-muted/50 transition-smooth cursor-pointer;
+  }
+
+  .theme-toggle-icon {
+    @apply w-4 h-4 text-foreground transition-transform;
+  }
+
+  @media print {
+    .no-print {
+      @apply hidden;
+    }
+
+    .invoice-print {
+      @apply bg-white text-black;
+    }
+  }
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

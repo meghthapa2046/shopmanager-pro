@@ -1,0 +1,263 @@
+// Version: 3.0.0
+type AdjustmentType__13800110 = {#correction; #in_; #out};
+type Customer__960403703 =
+  {
+    address : Text;
+    balance : Int;
+    email : Text;
+    id : EntityId__892221652;
+    loyaltyPoints : Nat;
+    name : Text;
+    phone : Text;
+    totalPurchases : Nat
+  };
+type EntityId__14470413 = Nat;
+type EntityId__892221652 = Nat;
+type Expense__406481048 =
+  {
+    amount : Nat;
+    category : Text;
+    date : Timestamp__301639476;
+    description : Text;
+    id : EntityId__892221652
+  };
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type LoyaltyTransaction__43523236 =
+  {
+    createdAt : Timestamp__301639476;
+    customerId : EntityId__892221652;
+    id : EntityId__892221652;
+    points : Int;
+    reason : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OldCustomer__268643839 =
+  {
+    address : Text;
+    balance : Int;
+    email : Text;
+    id : EntityId__14470413;
+    name : Text;
+    phone : Text;
+    totalPurchases : Nat
+  };
+type OldStaff__360238843 =
+  {
+    email : Text;
+    id : EntityId__14470413;
+    joinDate : Timestamp__817121181;
+    name : Text;
+    phone : Text;
+    role : StaffRole__549196318;
+    status : StaffStatus__556323463
+  };
+type PayrollRecord__472040087 =
+  {
+    amount : Nat;
+    id : EntityId__892221652;
+    note : Text;
+    paidAt : Timestamp__301639476;
+    period : Text;
+    staffId : EntityId__892221652
+  };
+type ProductStatus__594997815 = {#active; #discontinued; #inactive};
+type Product__247116600 =
+  {
+    category : Text;
+    costPrice : Nat;
+    id : EntityId__892221652;
+    name : Text;
+    price : Nat;
+    reorderLevel : Nat;
+    sku : Text;
+    status : ProductStatus__594997815;
+    stock : Nat
+  };
+type StaffRole__334678748 = {#admin; #manager; #storeKeeper};
+type StaffRole__549196318 = {#admin; #manager; #storeKeeper};
+type StaffStatus__1072640461 = {#active; #inactive};
+type StaffStatus__556323463 = {#active; #inactive};
+type Staff__191166072 =
+  {
+    department : Text;
+    email : Text;
+    id : EntityId__892221652;
+    joinDate : Timestamp__301639476;
+    name : Text;
+    phone : Text;
+    role : StaffRole__334678748;
+    salary : Nat;
+    status : StaffStatus__1072640461
+  };
+type StockAdjustment__853148623 =
+  {
+    adjustmentType : AdjustmentType__13800110;
+    date : Timestamp__301639476;
+    id : EntityId__892221652;
+    productId : EntityId__892221652;
+    quantity : Nat;
+    reason : Text
+  };
+type Supplier__719100933 =
+  {
+    address : Text;
+    balance : Int;
+    email : Text;
+    id : EntityId__892221652;
+    name : Text;
+    phone : Text;
+    totalSupplied : Nat
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__817121181 = Int;
+type TransactionItem__156952271 =
+  {
+    productId : EntityId__892221652;
+    productName : Text;
+    quantity : Nat;
+    total : Nat;
+    unitPrice : Nat
+  };
+type TransactionStatus__203262454 = {#cancelled; #completed; #pending};
+type TransactionType__430720328 =
+  {#purchase; #purchaseReturn; #sale; #saleReturn};
+type Transaction__801948933 =
+  {
+    customerId : ?EntityId__892221652;
+    date : Timestamp__301639476;
+    discount : Nat;
+    id : EntityId__892221652;
+    items : [TransactionItem__156952271];
+    notes : Text;
+    status : TransactionStatus__203262454;
+    subtotal : Nat;
+    supplierId : ?EntityId__892221652;
+    total : Nat;
+    txType : TransactionType__430720328
+  };
+actor ({
+  in customers : List__415060402<OldCustomer__268643839>;
+  stable expenses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Expense__406481048]];
+      var elementIndex : Nat__490723111
+    };
+  stable loyaltyTransactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LoyaltyTransaction__43523236]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAdjustmentId : Nat;
+  stable var nextCustomerId : Nat;
+  stable var nextExpenseId : Nat;
+  stable var nextLoyaltyTxId : Nat;
+  stable var nextPayrollId : Nat;
+  stable var nextProductId : Nat;
+  stable var nextStaffId : Nat;
+  stable var nextSupplierId : Nat;
+  stable var nextTransactionId : Nat;
+  stable payrollRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PayrollRecord__472040087]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__247116600]];
+      var elementIndex : Nat__490723111
+    };
+  in staff : List__415060402<OldStaff__360238843>;
+  stable stockAdjustments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StockAdjustment__853148623]];
+      var elementIndex : Nat__490723111
+    };
+  stable suppliers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Supplier__719100933]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__801948933]];
+      var elementIndex : Nat__490723111
+    }
+}, {
+  stable customers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Customer__960403703]];
+      var elementIndex : Nat__490723111
+    };
+  stable expenses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Expense__406481048]];
+      var elementIndex : Nat__490723111
+    };
+  stable loyaltyTransactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LoyaltyTransaction__43523236]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAdjustmentId : Nat;
+  stable var nextCustomerId : Nat;
+  stable var nextExpenseId : Nat;
+  stable var nextLoyaltyTxId : Nat;
+  stable var nextPayrollId : Nat;
+  stable var nextProductId : Nat;
+  stable var nextStaffId : Nat;
+  stable var nextSupplierId : Nat;
+  stable var nextTransactionId : Nat;
+  stable payrollRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PayrollRecord__472040087]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__247116600]];
+      var elementIndex : Nat__490723111
+    };
+  stable staff :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Staff__191166072]];
+      var elementIndex : Nat__490723111
+    };
+  stable stockAdjustments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StockAdjustment__853148623]];
+      var elementIndex : Nat__490723111
+    };
+  stable suppliers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Supplier__719100933]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__801948933]];
+      var elementIndex : Nat__490723111
+    }
+}) ;

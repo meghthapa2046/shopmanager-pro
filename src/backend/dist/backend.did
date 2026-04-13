@@ -1,0 +1,336 @@
+type UpdateTransactionStatusArgs = 
+ record {
+   id: EntityId;
+   status: TransactionStatus;
+ };
+type UpdateSupplierArgs = 
+ record {
+   address: text;
+   email: text;
+   id: EntityId;
+   name: text;
+   phone: text;
+ };
+type UpdateStaffArgs = 
+ record {
+   department: text;
+   email: text;
+   id: EntityId;
+   name: text;
+   phone: text;
+   role: StaffRole;
+   salary: nat;
+   status: StaffStatus;
+ };
+type UpdateProductArgs = 
+ record {
+   category: text;
+   costPrice: nat;
+   id: EntityId;
+   name: text;
+   price: nat;
+   reorderLevel: nat;
+   sku: text;
+   status: ProductStatus;
+ };
+type UpdateExpenseArgs = 
+ record {
+   amount: nat;
+   category: text;
+   description: text;
+   id: EntityId;
+ };
+type UpdateCustomerArgs = 
+ record {
+   address: text;
+   email: text;
+   id: EntityId;
+   name: text;
+   phone: text;
+ };
+type TransactionType = 
+ variant {
+   purchase;
+   purchaseReturn;
+   sale;
+   saleReturn;
+ };
+type TransactionStatus = 
+ variant {
+   cancelled;
+   completed;
+   pending;
+ };
+type TransactionItem = 
+ record {
+   productId: EntityId;
+   productName: text;
+   quantity: nat;
+   total: nat;
+   unitPrice: nat;
+ };
+type Transaction = 
+ record {
+   customerId: opt EntityId;
+   date: Timestamp;
+   discount: nat;
+   id: EntityId;
+   items: vec TransactionItem;
+   notes: text;
+   status: TransactionStatus;
+   subtotal: nat;
+   supplierId: opt EntityId;
+   total: nat;
+   txType: TransactionType;
+ };
+type Timestamp = int;
+type Supplier = 
+ record {
+   address: text;
+   balance: int;
+   email: text;
+   id: EntityId;
+   name: text;
+   phone: text;
+   totalSupplied: nat;
+ };
+type StockAdjustment = 
+ record {
+   adjustmentType: AdjustmentType;
+   date: Timestamp;
+   id: EntityId;
+   productId: EntityId;
+   quantity: nat;
+   reason: text;
+ };
+type StaffStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type StaffRole = 
+ variant {
+   admin;
+   manager;
+   storeKeeper;
+ };
+type Staff = 
+ record {
+   department: text;
+   email: text;
+   id: EntityId;
+   joinDate: Timestamp;
+   name: text;
+   phone: text;
+   role: StaffRole;
+   salary: nat;
+   status: StaffStatus;
+ };
+type SalesSummary = 
+ record {
+   totalDiscount: nat;
+   totalReturns: nat;
+   totalRevenue: nat;
+   totalSales: nat;
+ };
+type PurchaseSummary = 
+ record {
+   totalCost: nat;
+   totalDiscount: nat;
+   totalPurchases: nat;
+   totalReturns: nat;
+ };
+type ProfitLoss = 
+ record {
+   grossProfit: int;
+   netProfit: int;
+   totalCost: nat;
+   totalExpenses: nat;
+   totalRevenue: nat;
+ };
+type ProductStatus = 
+ variant {
+   active;
+   discontinued;
+   inactive;
+ };
+type Product = 
+ record {
+   category: text;
+   costPrice: nat;
+   id: EntityId;
+   name: text;
+   price: nat;
+   reorderLevel: nat;
+   sku: text;
+   status: ProductStatus;
+   stock: nat;
+ };
+type PayrollRecord = 
+ record {
+   amount: nat;
+   id: EntityId;
+   note: text;
+   paidAt: Timestamp;
+   period: text;
+   staffId: EntityId;
+ };
+type LoyaltyTransaction = 
+ record {
+   createdAt: Timestamp;
+   customerId: EntityId;
+   id: EntityId;
+   points: int;
+   reason: text;
+ };
+type InventoryReportItem = 
+ record {
+   product: Product;
+   stockValue: nat;
+ };
+type Expense = 
+ record {
+   amount: nat;
+   category: text;
+   date: Timestamp;
+   description: text;
+   id: EntityId;
+ };
+type EntityId = nat;
+type Customer = 
+ record {
+   address: text;
+   balance: int;
+   email: text;
+   id: EntityId;
+   loyaltyPoints: nat;
+   name: text;
+   phone: text;
+   totalPurchases: nat;
+ };
+type CreateTransactionArgs = 
+ record {
+   customerId: opt EntityId;
+   discount: nat;
+   items: vec TransactionItem;
+   notes: text;
+   status: TransactionStatus;
+   subtotal: nat;
+   supplierId: opt EntityId;
+   total: nat;
+   txType: TransactionType;
+ };
+type CreateSupplierArgs = 
+ record {
+   address: text;
+   email: text;
+   name: text;
+   phone: text;
+ };
+type CreateStockAdjustmentArgs = 
+ record {
+   adjustmentType: AdjustmentType;
+   productId: EntityId;
+   quantity: nat;
+   reason: text;
+ };
+type CreateStaffArgs = 
+ record {
+   department: text;
+   email: text;
+   name: text;
+   phone: text;
+   role: StaffRole;
+   salary: nat;
+ };
+type CreateProductArgs = 
+ record {
+   category: text;
+   costPrice: nat;
+   name: text;
+   price: nat;
+   reorderLevel: nat;
+   sku: text;
+   status: ProductStatus;
+   stock: nat;
+ };
+type CreatePayrollRecordArgs = 
+ record {
+   amount: nat;
+   note: text;
+   period: text;
+   staffId: EntityId;
+ };
+type CreateLoyaltyTransactionArgs = 
+ record {
+   customerId: EntityId;
+   points: int;
+   reason: text;
+ };
+type CreateExpenseArgs = 
+ record {
+   amount: nat;
+   category: text;
+   description: text;
+ };
+type CreateCustomerArgs = 
+ record {
+   address: text;
+   email: text;
+   name: text;
+   phone: text;
+ };
+type AdjustmentType = 
+ variant {
+   correction;
+   in;
+   out;
+ };
+service : {
+  createCustomer: (args: CreateCustomerArgs) -> (Customer);
+  createExpense: (args: CreateExpenseArgs) -> (Expense);
+  createLoyaltyTransaction: (args: CreateLoyaltyTransactionArgs) ->
+   (LoyaltyTransaction);
+  createPayrollRecord: (args: CreatePayrollRecordArgs) -> (PayrollRecord);
+  createProduct: (args: CreateProductArgs) -> (Product);
+  createStaff: (args: CreateStaffArgs) -> (Staff);
+  createStockAdjustment: (args: CreateStockAdjustmentArgs) ->
+   (opt StockAdjustment);
+  createSupplier: (args: CreateSupplierArgs) -> (Supplier);
+  createTransaction: (args: CreateTransactionArgs) -> (Transaction);
+  deleteCustomer: (id: EntityId) -> (bool);
+  deleteExpense: (id: EntityId) -> (bool);
+  deleteProduct: (id: EntityId) -> (bool);
+  deleteStaff: (id: EntityId) -> (bool);
+  deleteSupplier: (id: EntityId) -> (bool);
+  deleteTransaction: (id: EntityId) -> (bool);
+  getCustomer: (id: EntityId) -> (opt Customer) query;
+  getCustomerLoyaltyBalance: (customerId: EntityId) -> (opt nat) query;
+  getExpense: (id: EntityId) -> (opt Expense) query;
+  getInventoryReport: () -> (vec InventoryReportItem) query;
+  getLowStockProducts: () -> (vec Product) query;
+  getProduct: (id: EntityId) -> (opt Product) query;
+  getProfitLoss: () -> (ProfitLoss) query;
+  getPurchaseSummary: () -> (PurchaseSummary) query;
+  getSalesSummary: () -> (SalesSummary) query;
+  getStaff: (id: EntityId) -> (opt Staff) query;
+  getSupplier: (id: EntityId) -> (opt Supplier) query;
+  getTransaction: (id: EntityId) -> (opt Transaction) query;
+  getTransactionsByDateRange: (from: Timestamp, to: Timestamp) ->
+   (vec Transaction) query;
+  getTransactionsByType: (txType: TransactionType) -> (vec Transaction) query;
+  listCustomers: () -> (vec Customer) query;
+  listExpenses: () -> (vec Expense) query;
+  listPayrollRecords: (staffId: EntityId) -> (vec PayrollRecord) query;
+  listProducts: () -> (vec Product) query;
+  listStaff: () -> (vec Staff) query;
+  listStockAdjustments: () -> (vec StockAdjustment) query;
+  listSuppliers: () -> (vec Supplier) query;
+  listTransactions: () -> (vec Transaction) query;
+  updateCustomer: (args: UpdateCustomerArgs) -> (bool);
+  updateExpense: (args: UpdateExpenseArgs) -> (bool);
+  updateProduct: (args: UpdateProductArgs) -> (bool);
+  updateStaff: (args: UpdateStaffArgs) -> (bool);
+  updateSupplier: (args: UpdateSupplierArgs) -> (bool);
+  updateTransactionStatus: (args: UpdateTransactionStatusArgs) -> (bool);
+}
